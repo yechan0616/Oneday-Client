@@ -1,0 +1,35 @@
+{
+  "name": "oneday",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.3",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "turbo": "^2.11.13"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "unrs-resolver"
+    ],
+    "packageExtensions": {
+      "@emotion/native@11": {
+        "peerDependencies": {
+          "@emotion/react": "^11.0.0"
+        }
+      }
+    }
+  }
+}

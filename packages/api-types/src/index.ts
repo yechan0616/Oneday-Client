@@ -1,0 +1,30 @@
+import type { components } from './schema'
+
+type Schemas = components['schemas']
+
+export type User = Schemas['UserResponse']
+export type UserSession = Schemas['SessionResponse']
+export type AppleSignInRequest = Schemas['AppleSignInRequest']
+export type DevSignInRequest = Schemas['DevSignInRequest']
+export type UpdateMeRequest = Schemas['UpdateMeRequest']
+
+export type Category = Schemas['CategoryResponse']
+export type CategoryType = Category['type']
+
+export type Transaction = Schemas['TransactionResponse']
+export type TransactionCategory = Schemas['TransactionCategory']
+export type TransactionPage = Schemas['PageResponseTransactionResponse']
+export type WriteTransactionRequest = Schemas['WriteTransactionRequest']
+
+export type Problem = {
+  type?: string
+  title?: string
+  status: number
+  detail?: string
+  instance?: string
+  code: string
+  timestamp?: string
+  errors?: { field: string; reason: string }[]
+}
+
+export type { components, paths } from './schema'

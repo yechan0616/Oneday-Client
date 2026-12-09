@@ -1,0 +1,4 @@
+{
+  "extends": "@oneday/typescript-config/library.json",
+  "include": ["src"]
+}
