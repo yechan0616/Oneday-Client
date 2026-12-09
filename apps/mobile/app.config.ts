@@ -3,6 +3,7 @@ import type { ExpoConfig } from 'expo/config'
 const config: ExpoConfig = {
   name: 'Oneday',
   slug: 'oneday',
+  platforms: ['ios'],
   scheme: 'oneday',
   version: '0.1.0',
   orientation: 'portrait',
@@ -10,9 +11,6 @@ const config: ExpoConfig = {
   ios: {
     bundleIdentifier: 'app.yechan.oneday',
     usesAppleSignIn: true,
-  },
-  android: {
-    package: 'app.yechan.oneday',
   },
   plugins: [
     'expo-router',
