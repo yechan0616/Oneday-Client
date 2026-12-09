@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router'
 import { useState } from 'react'
 
-import { MonthSummaryRow } from 'features/stats'
+import { DayTotal, MonthSummaryRow } from 'features/stats'
 import { TimelineList } from 'features/transactions'
 import { currentMonth, shiftMonth } from 'shared/lib/date'
 
@@ -18,6 +18,7 @@ export default function TimelineScreen() {
           onPress={() => router.push({ pathname: '/timeline/stats/[month]', params: { month } })}
         />
       }
+      renderDayTotal={(day) => <DayTotal day={day} />}
       canGoNext={month < currentMonth()}
       onChangeMonth={(amount) => setMonth((value) => shiftMonth(value, amount))}
       onOpen={({ id }) => router.push({ pathname: '/transactions/[id]', params: { id } })}

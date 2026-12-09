@@ -25,7 +25,9 @@ export const MonthButton = styled.Pressable(({ theme }) => ({
 
 export const SectionHeader = styled.View(({ theme }) => ({
   minHeight: theme.size.sectionHeader,
-  justifyContent: 'flex-end',
+  flexDirection: 'row',
+  alignItems: 'flex-end',
+  justifyContent: 'space-between',
   paddingHorizontal: theme.space.screen,
   paddingBottom: theme.space.inline * 2,
   backgroundColor: theme.color.bg.primary,

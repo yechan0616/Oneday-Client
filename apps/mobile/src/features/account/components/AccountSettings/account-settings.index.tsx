@@ -6,7 +6,7 @@ import { ListRow } from 'shared/ui/ListRow/list-row.index'
 import { ListSection } from 'shared/ui/ListSection/list-section.index'
 import { Text } from 'shared/ui/Text/text.index'
 
-import { useDeleteAccount, useMe } from '../../api/account-queries'
+import { useDeleteAccount, useMe, useRename } from '../../api/account-queries'
 import { accountMessages } from '../../lib/messages'
 
 type AccountSettingsProps = {
@@ -18,6 +18,19 @@ type AccountSettingsProps = {
 export function AccountSettings({ isSigningOut, onSignOut, onDeleted }: AccountSettingsProps) {
   const me = useMe()
   const deleteAccount = useDeleteAccount(onDeleted)
+  const rename = useRename()
+
+  // Alert.prompt is iOS-only; Android shows the name without editing (iOS-first app).
+  const promptRename = () =>
+    Alert.prompt(
+      accountMessages.renamePrompt,
+      undefined,
+      (name) => {
+        if (name.trim()) rename.mutate({ name })
+      },
+      'plain-text',
+      me.data?.name ?? '',
+    )
 
   const confirmDelete = () =>
     Alert.alert(accountMessages.deleteConfirm, accountMessages.deleteDetail, [
@@ -46,8 +59,17 @@ export function AccountSettings({ isSigningOut, onSignOut, onDeleted }: AccountS
             {accountMessages.account}
           </Text>
         }
+        footer={
+          rename.error
+            ? errorMessage(rename.error, accountMessages.problems)
+            : accountMessages.renameHint
+        }
       >
-        <ListRow title={me.data?.name ?? accountMessages.noName} accessory={null} />
+        <ListRow
+          title={me.data?.name ?? accountMessages.noName}
+          accessory={null}
+          onPress={promptRename}
+        />
         <ListButtonRow
           label={accountMessages.signOut}
           isDisabled={isSigningOut}

@@ -1,3 +1,4 @@
+export { DayTotal } from './components/DayTotal/day-total.index'
 export { MonthStatsView } from './components/MonthStatsView/month-stats-view.index'
 export { MonthSummaryRow } from './components/MonthSummaryRow/month-summary-row.index'
 export { YearStatsView } from './components/YearStatsView/year-stats-view.index'
