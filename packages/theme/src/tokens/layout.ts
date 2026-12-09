@@ -16,4 +16,5 @@ export const size = {
   sectionHeader: 64,
   touch: 44,
   chevron: 13,
+  progress: 4,
 } as const

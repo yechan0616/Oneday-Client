@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router'
 
+import { SuggestionBanner } from 'features/budgets'
 import { TodaySummary } from 'features/home'
 import { TransactionRow } from 'features/transactions'
 
@@ -14,6 +15,9 @@ export default function TodayScreen() {
           transaction={transaction}
           onPress={({ id }) => router.push({ pathname: '/transactions/[id]', params: { id } })}
         />
+      )}
+      renderSuggestion={(month, suggestion) => (
+        <SuggestionBanner month={month} suggestion={suggestion} />
       )}
       onViewAll={() => router.navigate('/timeline')}
       onAdd={() => router.push('/transactions/new')}

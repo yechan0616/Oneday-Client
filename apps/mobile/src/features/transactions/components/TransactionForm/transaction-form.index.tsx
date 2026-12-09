@@ -150,7 +150,12 @@ export function TransactionForm({
               />
             ))}
           </ListSection>
-          <ListSection isInset>
+          <ListSection
+            isInset
+            footer={
+              initial?.subscriptionPaymentId ? transactionMessages.fromSubscription : undefined
+            }
+          >
             <S.Field
               value={name}
               onChangeText={setName}

@@ -4,4 +4,10 @@ export const homeMessages = {
   noTransactions: 'No transactions yet',
   addTransaction: 'Add a transaction',
   viewAll: 'View all',
+  thisMonth: 'This month',
+  monthSpent: 'Spent',
+  budgetOf: (spent: string, amount: string) => `${spent} of ${amount}`,
+  budgetProgress: (percent: number) => `${percent}% of budget used`,
+  left: (amount: string) => `${amount} left`,
+  over: (amount: string) => `${amount} over budget`,
 }
