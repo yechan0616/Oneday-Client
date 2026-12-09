@@ -6,6 +6,7 @@ export const homeMessages = {
   viewAll: 'View all',
   thisMonth: 'This month',
   monthSpent: 'Spent',
+  setBudget: 'Set a budget',
   budgetOf: (spent: string, amount: string) => `${spent} of ${amount}`,
   budgetProgress: (percent: number) => `${percent}% of budget used`,
   left: (amount: string) => `${amount} left`,

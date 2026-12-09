@@ -17,6 +17,9 @@ export const dayOf = (instant: string | Date) => seoulDay.format(new Date(instan
 
 export const today = () => dayOf(new Date())
 
+// Seoul midnight of a calendar day, for date pickers.
+export const startOfDay = (day: string) => new Date(`${day}T00:00:00+09:00`)
+
 export const monthOf = (day: string) => day.slice(0, 7)
 
 export const currentMonth = () => monthOf(today())
@@ -79,3 +82,7 @@ const time = new Intl.DateTimeFormat('en-US', {
 })
 
 export const formatTime = (instant: string) => time.format(new Date(instant))
+
+const shortMonth = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short' })
+
+export const formatShortMonth = (month: string) => shortMonth.format(toDate(`${month}-01`))

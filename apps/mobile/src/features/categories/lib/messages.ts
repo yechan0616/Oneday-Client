@@ -1,0 +1,20 @@
+export const categoryMessages = {
+  title: 'Categories',
+  expense: 'Expense',
+  income: 'Income',
+  add: 'New Category',
+  newPrompt: 'New category',
+  rename: 'Rename',
+  renamePrompt: 'Rename category',
+  delete: 'Delete',
+  deleteConfirm: (name: string) => `Delete “${name}”?`,
+  empty: 'No categories yet.',
+  footer: 'Categories used by transactions or subscriptions can’t be deleted.',
+  problems: {
+    CATEGORY_NAME_INVALID: 'Use 1 to 20 characters.',
+    CATEGORY_NAME_TAKEN: 'A category with this name already exists.',
+    CATEGORY_IN_USE: 'This category is used by transactions or subscriptions.',
+    CATEGORY_LIMIT_REACHED: 'You’ve reached the category limit.',
+    CATEGORY_NOT_FOUND: 'This category no longer exists.',
+  } as Record<string, string>,
+}

@@ -1,5 +1,3 @@
-import type { HomeSuggestion } from '@oneday/api-types'
-
 import { errorMessage } from 'shared/lib/messages'
 import { formatWon } from 'shared/lib/money'
 import { ListButtonRow } from 'shared/ui/ListButtonRow/list-button-row.index'
@@ -11,10 +9,10 @@ import { budgetMessages } from '../../lib/messages'
 
 type SuggestionBannerProps = {
   month: string
-  suggestion: HomeSuggestion
+  amount: number
 }
 
-export function SuggestionBanner({ month, suggestion }: SuggestionBannerProps) {
+export function SuggestionBanner({ month, amount }: SuggestionBannerProps) {
   const accept = useAcceptSuggestion(month)
   const dismiss = useDismissSuggestion(month)
   const isBusy = accept.isPending || dismiss.isPending
@@ -25,7 +23,7 @@ export function SuggestionBanner({ month, suggestion }: SuggestionBannerProps) {
       header={
         <>
           <Text variant='headline' isNumeric>
-            {budgetMessages.suggestion(formatWon(suggestion.amount))}
+            {budgetMessages.suggestion(formatWon(amount))}
           </Text>
           <Text variant='subheadline' tone='secondary'>
             {budgetMessages.suggestionReason}
