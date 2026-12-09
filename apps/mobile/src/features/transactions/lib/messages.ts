@@ -11,6 +11,7 @@ export const transactionMessages = {
   memoPlaceholder: 'Memo',
   date: 'Date',
   delete: 'Delete Transaction',
+  fromSubscription: 'Recorded from a subscription payment.',
   deleteConfirm: 'Delete this transaction?',
   emptyMonth: 'No transactions this month.',
   addFirst: 'Add a transaction',

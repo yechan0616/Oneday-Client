@@ -16,6 +16,10 @@ export type TransactionCategory = Schemas['TransactionCategory']
 export type TransactionPage = Schemas['PageResponseTransactionResponse']
 export type WriteTransactionRequest = Schemas['WriteTransactionRequest']
 
+export type Home = Schemas['HomeResponse']
+export type HomeBudget = Schemas['Budget']
+export type HomeSuggestion = Schemas['Suggestion']
+
 export type Problem = {
   type?: string
   title?: string

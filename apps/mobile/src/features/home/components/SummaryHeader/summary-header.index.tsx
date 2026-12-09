@@ -6,9 +6,10 @@ import { homeMessages } from '../../lib/messages'
 type SummaryHeaderProps = {
   spent: number
   count: number
+  isEmpty: boolean
 }
 
-export function SummaryHeader({ spent, count }: SummaryHeaderProps) {
+export function SummaryHeader({ spent, count, isEmpty }: SummaryHeaderProps) {
   return (
     <>
       <Text variant='headline' tone='secondary' accessibilityRole='header'>
@@ -18,7 +19,7 @@ export function SummaryHeader({ spent, count }: SummaryHeaderProps) {
         {homeMessages.spentToday}
       </Text>
       <Text variant='subheadline' tone='secondary'>
-        {count === 0 ? homeMessages.noTransactions : homeMessages.count(count)}
+        {isEmpty ? homeMessages.noTransactions : homeMessages.count(count)}
       </Text>
     </>
   )
