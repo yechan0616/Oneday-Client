@@ -1,6 +1,6 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
-import type { User } from '@oneday/api-types'
+import type { UpdateMeRequest, User } from '@oneday/api-types'
 
 import { apiFetch } from 'shared/api/client'
 
@@ -17,5 +17,13 @@ export function useDeleteAccount(onDeleted: () => void) {
   return useMutation({
     mutationFn: () => apiFetch<void>('/api/v1/me', { method: 'DELETE' }),
     onSuccess: onDeleted,
+  })
+}
+
+export function useRename() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (body: UpdateMeRequest) => apiFetch<User>('/api/v1/me', { method: 'PATCH', body }),
+    onSuccess: (user) => queryClient.setQueryData(accountKeys.me, user),
   })
 }

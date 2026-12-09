@@ -29,6 +29,7 @@ const groupByDay = (items: Transaction[]) =>
 type TimelineListProps = {
   month: string
   summary: React.ReactNode
+  renderDayTotal: (day: string) => React.ReactNode
   canGoNext: boolean
   onChangeMonth: (amount: number) => void
   onOpen: (transaction: Transaction) => void
@@ -38,6 +39,7 @@ type TimelineListProps = {
 export function TimelineList({
   month,
   summary,
+  renderDayTotal,
   canGoNext,
   onChangeMonth,
   onOpen,
@@ -111,6 +113,7 @@ export function TimelineList({
             <Text variant='headline' accessibilityRole='header'>
               {formatShortDay(section.day)}
             </Text>
+            {renderDayTotal(section.day)}
           </S.SectionHeader>
         )}
         renderItem={({ item }) => <TransactionRow transaction={item} onPress={onOpen} />}
