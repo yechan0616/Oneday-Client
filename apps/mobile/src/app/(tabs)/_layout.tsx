@@ -14,11 +14,11 @@ export default function TabsLayout() {
     <NativeTabs tintColor={theme.color.accent.blue}>
       <NativeTabs.Trigger name='today'>
         <NativeTabs.Trigger.Label>{messages.tabs.today}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf='house.fill' md='home' />
+        <NativeTabs.Trigger.Icon sf='house.fill' />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name='timeline'>
         <NativeTabs.Trigger.Label>{messages.tabs.timeline}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf='doc.fill' md='description' />
+        <NativeTabs.Trigger.Icon sf='doc.fill' />
       </NativeTabs.Trigger>
       {/* The separate search slot draws the round + button; it opens a sheet instead of a tab. */}
       <NativeTabs.Trigger
@@ -28,7 +28,7 @@ export default function TabsLayout() {
         listeners={{ tabPress: () => router.push('/transactions/new') }}
       >
         <NativeTabs.Trigger.Label>{messages.tabs.add}</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf='plus' md='add' />
+        <NativeTabs.Trigger.Icon sf='plus' />
       </NativeTabs.Trigger>
     </NativeTabs>
   )

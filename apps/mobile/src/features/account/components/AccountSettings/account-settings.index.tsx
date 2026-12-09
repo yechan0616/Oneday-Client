@@ -20,7 +20,6 @@ export function AccountSettings({ isSigningOut, onSignOut, onDeleted }: AccountS
   const deleteAccount = useDeleteAccount(onDeleted)
   const rename = useRename()
 
-  // Alert.prompt is iOS-only; Android shows the name without editing (iOS-first app).
   const promptRename = () =>
     Alert.prompt(
       accountMessages.renamePrompt,

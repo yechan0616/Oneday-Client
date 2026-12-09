@@ -21,7 +21,6 @@ import { categoryMessages } from '../../lib/messages'
 
 import * as S from './category-settings.styled'
 
-// Alert.prompt is iOS-only; on Android adding and renaming do nothing (iOS-first app).
 export function CategorySettings() {
   const [type, setType] = useState<CategoryType>('expense')
   const categories = useCategories()
