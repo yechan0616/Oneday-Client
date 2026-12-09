@@ -77,3 +77,7 @@ pnpm --filter @oneday/api-types generate  # when the server API changes (server 
 - Set `EXPO_PUBLIC_DEV_SIGN_IN=true` to show a "Continue as demo" button on the sign-in screen. It signs in as the sample user from the server's local profile (3 months of transactions, 3 subscriptions).
 - For Sign in with Apple, sign in with an Apple ID in the simulator's settings first. The token is issued for Expo Go's bundle ID (`host.exp.Exponent`), which the server accepts by default.
 - On a real device, change `EXPO_PUBLIC_API_URL` to your Mac's LAN IP.
+
+## License
+
+[MIT](LICENSE)
