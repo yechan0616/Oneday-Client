@@ -12,31 +12,21 @@ Oneday is an iOS app for tracking everyday spending. It shows today's spending f
 
 Today's total and count, today's transactions, and this month's spending against the budget on one screen.
 
-_Screenshot: TODO_
-
 ### Timeline
 
 Transactions grouped by day with a daily total, browsable month by month with infinite scroll.
-
-_Screenshot: TODO_
 
 ### Transactions
 
 Add or edit an expense or income with amount, category, title, memo, and date/time from a sheet opened with the `+` button.
 
-_Screenshot: TODO_
-
 ### Subscriptions & budget
 
 Register recurring subscriptions, check off this month's payments, and set a monthly budget or accept a suggested one.
 
-_Screenshot: TODO_
-
 ### Stats
 
 Monthly income, spending, and balance with a category breakdown and daily bars, plus a yearly view of 12 monthly bars.
-
-_Screenshot: TODO_
 
 ## Screens
 
