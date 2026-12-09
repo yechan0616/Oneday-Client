@@ -28,6 +28,7 @@ const groupByDay = (items: Transaction[]) =>
 
 type TimelineListProps = {
   month: string
+  summary: React.ReactNode
   canGoNext: boolean
   onChangeMonth: (amount: number) => void
   onOpen: (transaction: Transaction) => void
@@ -36,6 +37,7 @@ type TimelineListProps = {
 
 export function TimelineList({
   month,
+  summary,
   canGoNext,
   onChangeMonth,
   onOpen,
@@ -49,32 +51,35 @@ export function TimelineList({
   )
 
   const header = (
-    <S.Subtitle>
-      <Text variant='subheadline' tone='secondary'>
-        {formatMonth(month)}
-      </Text>
-      <S.MonthButtons>
-        <S.MonthButton
-          onPress={() => onChangeMonth(-1)}
-          accessibilityRole='button'
-          accessibilityLabel={transactionMessages.previousMonth}
-        >
-          <Icon name='chevron.left' size={theme.size.chevron} color={theme.color.accent.blue} />
-        </S.MonthButton>
-        <S.MonthButton
-          onPress={() => onChangeMonth(1)}
-          disabled={!canGoNext}
-          accessibilityRole='button'
-          accessibilityLabel={transactionMessages.nextMonth}
-        >
-          <Icon
-            name='chevron.right'
-            size={theme.size.chevron}
-            color={canGoNext ? theme.color.accent.blue : theme.color.label.tertiary}
-          />
-        </S.MonthButton>
-      </S.MonthButtons>
-    </S.Subtitle>
+    <>
+      <S.Subtitle>
+        <Text variant='subheadline' tone='secondary'>
+          {formatMonth(month)}
+        </Text>
+        <S.MonthButtons>
+          <S.MonthButton
+            onPress={() => onChangeMonth(-1)}
+            accessibilityRole='button'
+            accessibilityLabel={transactionMessages.previousMonth}
+          >
+            <Icon name='chevron.left' size={theme.size.chevron} color={theme.color.accent.blue} />
+          </S.MonthButton>
+          <S.MonthButton
+            onPress={() => onChangeMonth(1)}
+            disabled={!canGoNext}
+            accessibilityRole='button'
+            accessibilityLabel={transactionMessages.nextMonth}
+          >
+            <Icon
+              name='chevron.right'
+              size={theme.size.chevron}
+              color={canGoNext ? theme.color.accent.blue : theme.color.label.tertiary}
+            />
+          </S.MonthButton>
+        </S.MonthButtons>
+      </S.Subtitle>
+      {summary}
+    </>
   )
 
   const renderEmpty = () => {

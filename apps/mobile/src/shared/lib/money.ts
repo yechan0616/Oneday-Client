@@ -5,6 +5,10 @@ export const MAX_AMOUNT = 1_000_000_000
 
 export const formatWon = (amount: number) => `₩${won.format(amount)}`
 
+// Balances can go below zero; the sign goes before the currency symbol.
+export const formatBalance = (amount: number) =>
+  amount < 0 ? `-${formatWon(-amount)}` : formatWon(amount)
+
 export const formatAmountInput = (amount: number | null) =>
   amount === null ? '' : won.format(amount)
 
