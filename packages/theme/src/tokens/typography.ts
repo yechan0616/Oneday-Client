@@ -15,6 +15,7 @@ const style = (
 
 export const text = {
   largeTitle: style(34, 41, 0.4, '700'),
+  title3: style(20, 25, -0.45, '600'),
   headline: style(17, 22, -0.43, '600'),
   body: style(17, 22, -0.43, '400'),
   subheadline: style(15, 20, -0.23, '400'),

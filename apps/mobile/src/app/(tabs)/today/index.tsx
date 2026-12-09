@@ -17,10 +17,11 @@ export default function TodayScreen() {
         />
       )}
       renderSuggestion={(month, suggestion) => (
-        <SuggestionBanner month={month} suggestion={suggestion} />
+        <SuggestionBanner month={month} amount={suggestion.amount} />
       )}
       onViewAll={() => router.navigate('/timeline')}
       onAdd={() => router.push('/transactions/new')}
+      onSetBudget={() => router.push('/settings/budget')}
     />
   )
 }

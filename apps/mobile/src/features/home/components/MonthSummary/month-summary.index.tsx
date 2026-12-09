@@ -1,6 +1,7 @@
 import type { Home } from '@oneday/api-types'
 
 import { formatWon } from 'shared/lib/money'
+import { ListButtonRow } from 'shared/ui/ListButtonRow/list-button-row.index'
 import { ListRow } from 'shared/ui/ListRow/list-row.index'
 import { ListSection } from 'shared/ui/ListSection/list-section.index'
 import { ProgressBar } from 'shared/ui/ProgressBar/progress-bar.index'
@@ -13,9 +14,11 @@ import * as S from './month-summary.styled'
 type MonthSummaryProps = {
   month: Home['month']
   budget: Home['budget']
+  canSetBudget: boolean
+  onSetBudget: () => void
 }
 
-export function MonthSummary({ month, budget }: MonthSummaryProps) {
+export function MonthSummary({ month, budget, canSetBudget, onSetBudget }: MonthSummaryProps) {
   return (
     <ListSection
       header={
@@ -41,6 +44,7 @@ export function MonthSummary({ month, budget }: MonthSummaryProps) {
           </Text>
         </S.Budget>
       )}
+      {canSetBudget && <ListButtonRow label={homeMessages.setBudget} onPress={onSetBudget} />}
     </ListSection>
   )
 }

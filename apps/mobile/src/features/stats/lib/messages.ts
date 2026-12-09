@@ -1,0 +1,16 @@
+export const statsMessages = {
+  title: 'Statistics',
+  income: 'Income',
+  expense: 'Spent',
+  balance: 'Balance',
+  totals: 'Totals',
+  byCategory: 'Spending by category',
+  noSpending: 'No spending this month.',
+  daily: 'Daily spending',
+  months: 'Monthly spending',
+  thisYear: (year: string) => `${year} overview`,
+  summary: (income: string, balance: string) => `Income ${income} · Balance ${balance}`,
+  spent: (amount: string) => `${amount} spent`,
+  percent: (percent: number) => `${percent}%`,
+  dailyLabel: (max: string) => `Daily spending, highest day ${max}`,
+}

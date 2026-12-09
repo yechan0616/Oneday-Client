@@ -16,6 +16,21 @@ export type TransactionCategory = Schemas['TransactionCategory']
 export type TransactionPage = Schemas['PageResponseTransactionResponse']
 export type WriteTransactionRequest = Schemas['WriteTransactionRequest']
 
+export type CreateCategoryRequest = Schemas['CreateCategoryRequest']
+export type UpdateCategoryRequest = Schemas['UpdateCategoryRequest']
+
+export type Subscription = Schemas['SubscriptionResponse']
+export type BillingCycle = Subscription['cycle']
+export type WriteSubscriptionRequest = Schemas['WriteSubscriptionRequest']
+export type SubscriptionPayment = Schemas['SubscriptionPaymentResponse']
+export type SubscriptionSummary = Schemas['SubscriptionSummaryResponse']
+
+export type Budget = Schemas['BudgetResponse']
+export type BudgetSuggestion = Schemas['BudgetSuggestionResponse']
+
+export type MonthStats = Schemas['MonthStatsResponse']
+export type YearStats = Schemas['YearStatsResponse']
+
 export type Home = Schemas['HomeResponse']
 export type HomeBudget = Schemas['Budget']
 export type HomeSuggestion = Schemas['Suggestion']

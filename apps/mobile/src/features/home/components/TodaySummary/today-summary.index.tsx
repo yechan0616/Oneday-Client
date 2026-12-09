@@ -19,9 +19,16 @@ type TodaySummaryProps = {
   renderSuggestion: (month: string, suggestion: HomeSuggestion) => React.ReactNode
   onViewAll: () => void
   onAdd: () => void
+  onSetBudget: () => void
 }
 
-export function TodaySummary({ renderRow, renderSuggestion, onViewAll, onAdd }: TodaySummaryProps) {
+export function TodaySummary({
+  renderRow,
+  renderSuggestion,
+  onViewAll,
+  onAdd,
+  onSetBudget,
+}: TodaySummaryProps) {
   const query = useHome()
 
   const renderBody = () => {
@@ -38,7 +45,12 @@ export function TodaySummary({ renderRow, renderSuggestion, onViewAll, onAdd }: 
           {isEmpty && <ListButtonRow label={homeMessages.addTransaction} onPress={onAdd} />}
           {day.hasMore && <ListButtonRow label={homeMessages.viewAll} onPress={onViewAll} />}
         </ListSection>
-        <MonthSummary month={month} budget={budget ?? null} />
+        <MonthSummary
+          month={month}
+          budget={budget ?? null}
+          canSetBudget={!budget && !suggestion}
+          onSetBudget={onSetBudget}
+        />
         {suggestion && renderSuggestion(month.month, suggestion)}
       </>
     )
